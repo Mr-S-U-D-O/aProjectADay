@@ -1,0 +1,81 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+body{
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    border: 3px solid green;
+    }
+
+.quote-heading{
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    border: 3px solid red;
+    padding: 1rem 2rem;
+}
+
+.quote-container{
+    border: 3px solid yellow;
+    width: 600px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: lightblue;
+}
+
+.quote-text-box{
+    border: 3px solid red;
+    width: 450px;
+    min-height: 175px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    background-color: lightgreen;
+    border-radius: 0.5rem;
+    padding: 1rem 2rem;
+}
+
+.quote-text{
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.quote-author{
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.generate-btn{
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: lightgreen;
+    border: none;
+    border-radius: 0.5rem;
+} 
+
+.tweet-btn{
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: lightblue;
+    border: none;
+    border-radius: 0.5rem;
+} 
