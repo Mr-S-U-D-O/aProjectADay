@@ -11,31 +11,32 @@ body{
     justify-content: center;
     align-items: center;
     height: 100vh;
-    border: 3px solid green;
+    
     }
 
 .quote-heading{
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 2rem;
-    border: 3px solid red;
+  
     padding: 1rem 2rem;
 }
 
 .quote-container{
-    border: 3px solid yellow;
+    border: 1px solid black;
     width: 600px;
-    height: 400px;
+    height: 450px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     background-color: lightblue;
+    border-radius: 1rem;
 }
 
 .quote-text-box{
-    border: 3px solid red;
+    border: 1px solid black;
     width: 450px;
     min-height: 175px;
     height: auto;
@@ -61,21 +62,82 @@ body{
 }
 
 .generate-btn{
-    padding: 1rem 2rem;
+    padding: 0.8rem 1.8rem;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     background-color: lightgreen;
-    border: none;
+    border: 1px solid black;
     border-radius: 0.5rem;
-} 
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
 
-.tweet-btn{
-    padding: 1rem 2rem;
-    font-size: 1rem;
-    font-weight: bold;
+.generate-btn:hover {
+    background-color: #7ce87c;
+    transform: translateY(-2px);
+}
+
+.generate-btn:active {
+    transform: translateY(0);
+    background-color: #7ce87c;
+}
+
+.share-section {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+}
+
+.share-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+.share-icons {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border: 1px solid black;
+    border-radius: 50%;
     cursor: pointer;
-    background-color: lightblue;
-    border: none;
-    border-radius: 0.5rem;
+    color: #222;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+    background-color: #7ce87c;
+    color: #fff;
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+.copy-feedback {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #0b6623;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    height: 1rem;
+}
+
+.copy-feedback.show {
+    opacity: 1;
 } 

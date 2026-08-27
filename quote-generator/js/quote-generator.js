@@ -1,8 +1,11 @@
 const quoteText = document.querySelector(".quote-text");
 const quoteAuthor = document.querySelector(".quote-author");
 const generateBtn = document.querySelector(".generate-btn");
-const tweetBtn = document.querySelector(".tweet-btn");
-
+const shareXBtn = document.getElementById("share-x");
+const shareWhatsappBtn = document.getElementById("share-whatsapp");
+const shareLinkedinBtn = document.getElementById("share-linkedin");
+const copyBtn = document.getElementById("copy-btn");
+const copyFeedback = document.getElementById("copy-feedback");
 
 const quotes = [
   {
@@ -34,8 +37,10 @@ const quotes = [
     author: "Margaret Mead"
   }
 ];
+
 // Variable to keep track of the last shown index to avoid consecutive duplicates
 let lastQuoteIndex = -1;
+
 // ==========================================
 // [STEP 3] Function to generate a new quote
 // ==========================================
@@ -46,36 +51,68 @@ function getRandomQuote() {
   do {
     randomIndex = Math.floor(Math.random() * quotes.length);
   } while (randomIndex === lastQuoteIndex && quotes.length > 1);
+  
   lastQuoteIndex = randomIndex;
   const selectedQuote = quotes[randomIndex];
+  
   // Update the text content of HTML elements
   quoteText.textContent = `"${selectedQuote.text}"`;
   quoteAuthor.textContent = `- ${selectedQuote.author}`;
 }
-// ==========================================
-// [STEP 4] Function to tweet the current quote
-// ==========================================
-function tweetQuote() {
-  const currentQuote = quoteText.textContent;
-  const currentAuthor = quoteAuthor.textContent;
-  
-  // Twitter intent URL allows sharing pre-filled text
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    `${currentQuote} ${currentAuthor}`
-  )}`;
-  
-  // Open Twitter in a new browser tab/window
-  window.open(twitterUrl, '_blank');
+
+// Helper to get formatted quote string
+function getFullQuoteText() {
+  return `${quoteText.textContent} ${quoteAuthor.textContent}`;
 }
+
+// ==========================================
+// [STEP 4] Share & Copy Functions
+// ==========================================
+function shareOnX() {
+  const text = getFullQuoteText();
+  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  window.open(twitterUrl, '_blank', 'noopener,noreferrer');
+}
+
+function shareOnWhatsapp() {
+  const text = getFullQuoteText();
+  const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+}
+
+function shareOnLinkedin() {
+  const text = getFullQuoteText();
+  // Using LinkedIn's share endpoint
+  const linkedinUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;
+  window.open(linkedinUrl, '_blank', 'noopener,noreferrer');
+}
+
+let copyTimeout;
+function copyToClipboard() {
+  const text = getFullQuoteText();
+  navigator.clipboard.writeText(text).then(() => {
+    if (copyFeedback) {
+      copyFeedback.classList.add("show");
+      clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        copyFeedback.classList.remove("show");
+      }, 2000);
+    }
+  }).catch((err) => {
+    console.error("Failed to copy quote: ", err);
+  });
+}
+
 // ==========================================
 // [STEP 5] Attach Event Listeners
 // ==========================================
-// Trigger a new quote whenever the 'Generate Quote' button is clicked
 generateBtn.addEventListener('click', getRandomQuote);
-// Trigger Twitter share whenever the 'Tweet' button is clicked
-tweetBtn.addEventListener('click', tweetQuote);
+shareXBtn.addEventListener('click', shareOnX);
+shareWhatsappBtn.addEventListener('click', shareOnWhatsapp);
+shareLinkedinBtn.addEventListener('click', shareOnLinkedin);
+copyBtn.addEventListener('click', copyToClipboard);
+
 // ==========================================
 // [STEP 6] Initialize on page load
 // ==========================================
-// Display a random quote immediately when the script runs (replaces placeholder HTML text)
 getRandomQuote();
